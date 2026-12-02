@@ -11,6 +11,95 @@ import type { Project } from "@/types/project";
  */
 export const projects: Project[] = [
   {
+    slug: "vizspace",
+    title: "VizSpace",
+    subtitle: "3D Data Visualization Platform",
+    category: "Personal Project",
+    projectType: "Web application",
+    status: "completed",
+    featured: true,
+    shortDescription:
+      "An interactive 3D analytics dashboard that renders up to 100,000 logistics records on the GPU, with filters, clustering and charts that stay in sync.",
+    overview:
+      "A browser-based platform for exploring logistics datasets in 3D. Every delivery is a point positioned by distance, delivery time and price, or laid out on a map, a timeline or by status. Filters, search and selection drive the 3D view, metric cards and 2D charts together. The data is generated in the browser (fictional companies, real city coordinates), so the public demo needs no backend.",
+    context:
+      "Personal project built in thirteen phases from a written specification, from the dataset and a basic scene to custom shaders, performance profiling, testing and deployment.",
+    role: "Design and development (personal project)",
+    responsibilities: [
+      "Rendered all points in one draw call with BufferGeometry and a custom GLSL ShaderMaterial instead of per-point objects.",
+      "Implemented GPU picking: point indices encoded as colours and read back asynchronously, so hovering never blocks the main thread.",
+      "Animated layout, colour and filter transitions in the vertex shader, uploading buffers once per change.",
+      "Built grid clustering with camera-based level of detail and an adaptive fallback when frames get slow.",
+      "Moved dataset generation to a Web Worker and removed long tasks found by profiling at 100,000 records.",
+      "Built a benchmark page measuring the data pipeline and per-frame CPU and GPU time on the production build.",
+      "Added URL state, persistence, keyboard shortcuts, error recovery including WebGL context loss, and a phone layout.",
+    ],
+    features: [
+      { label: "GPU-rendered point cloud for 10,000, 50,000 or 100,000 records" },
+      { label: "Four layouts: scatter, by status, map and timeline" },
+      { label: "Five colour modes with validated palettes" },
+      { label: "Hover tooltip, details panel and camera focus" },
+      { label: "Filters by status, vehicle, country, price, distance and delivery time" },
+      { label: "Metric cards and Recharts charts synchronized with the filters" },
+      { label: "Clustering and level of detail" },
+      { label: "Shareable links, keyboard shortcuts and search" },
+      { label: "Built-in performance benchmark" },
+    ],
+    architecture: [
+      "One-way data flow: Web Worker → Zustand stores → pure functions producing typed arrays → React Three Fiber.",
+      "The renderer receives Float32Array positions and colours and a Uint8Array visibility mask; it knows nothing about deliveries.",
+      "Filters produce a visibility mask shared by the 3D view, the metric cards and the charts, so all of them show the same slice.",
+      "Each animation frame updates a single uniform; React re-renders only when the hovered or selected record changes.",
+      "Checks: Vitest unit, component and shader-contract tests with coverage gates, and Playwright end-to-end tests with an axe accessibility audit.",
+    ],
+    outcomes: [
+      "100,000 points cost about 0.1 ms of GPU time per frame on an RTX 4070 (measured with the built-in benchmark).",
+      "Picking at 100,000 points went from 6.9 ms of blocking readback to about 0.2 ms.",
+      "Changing a filter at 100,000 records no longer causes main-thread tasks over 50 ms (previously 250–300 ms).",
+    ],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Three.js",
+      "React Three Fiber",
+      "WebGL / GLSL",
+      "Zustand",
+      "Recharts",
+      "Web Workers",
+      "Vite",
+      "Tailwind CSS",
+      "Vitest",
+      "Playwright",
+    ],
+    imageFolder: "vizspace",
+    screenshots: [
+      {
+        file: "01.webp",
+        alt: "VizSpace map layout coloured by vehicle type, with a selected delivery highlighted and its details panel open",
+        caption: "Map layout: the camera flies to a selected delivery; the details panel shows its route, price and timing.",
+      },
+      {
+        file: "02.webp",
+        alt: "VizSpace timeline layout of completed deliveries coloured by price",
+        caption: "Timeline coloured by price, filtered to completed deliveries.",
+      },
+      {
+        file: "03.webp",
+        alt: "VizSpace analytics: metric cards and four charts for deliveries by status, over time, price by country and distance versus price",
+        caption: "Metric cards and charts computed from the same filtered slice as the 3D view.",
+      },
+      {
+        file: "04.webp",
+        alt: "VizSpace landing page sections describing the data pipeline architecture and measured benchmark results",
+        caption: "Architecture and measured performance, as shown on the project's landing page.",
+      },
+    ],
+    demoUrl: "https://3d-data-vizualization-platform.vercel.app/",
+    githubUrl: "https://github.com/Pulse-v2/3d_data_vizualization_platform",
+    visibility: "public",
+    sortOrder: 1,
+  },
+  {
     slug: "pulseboard",
     title: "Pulseboard",
     subtitle: "Real-time Analytics Dashboard",
@@ -75,7 +164,7 @@ export const projects: Project[] = [
       },
     ],
     visibility: "public",
-    sortOrder: 1,
+    sortOrder: 2,
   },
   {
     slug: "ai-agent-workspace",
@@ -146,7 +235,7 @@ export const projects: Project[] = [
       },
     ],
     visibility: "public",
-    sortOrder: 2,
+    sortOrder: 3,
   },
   {
     slug: "logistics-management-platform",
@@ -182,7 +271,7 @@ export const projects: Project[] = [
     imageFolder: "logistics",
     screenshots: [],
     visibility: "public",
-    sortOrder: 3,
+    sortOrder: 4,
   },
   {
     slug: "business-applications-data-platforms",
@@ -227,7 +316,7 @@ export const projects: Project[] = [
     imageFolder: "business-platforms",
     screenshots: [],
     visibility: "public",
-    sortOrder: 4,
+    sortOrder: 5,
   },
   {
     slug: "interactive-webar-learning-platform",
@@ -266,7 +355,7 @@ export const projects: Project[] = [
     imageFolder: "web-ar",
     screenshots: [],
     visibility: "public",
-    sortOrder: 5,
+    sortOrder: 6,
   },
   {
     slug: "retail-management-crm",
@@ -296,7 +385,7 @@ export const projects: Project[] = [
     imageFolder: "retail-crm",
     screenshots: [],
     visibility: "public",
-    sortOrder: 6,
+    sortOrder: 7,
   },
   {
     slug: "pet-owner-social-network",
@@ -324,6 +413,6 @@ export const projects: Project[] = [
     imageFolder: "pet-social-network",
     screenshots: [],
     visibility: "public",
-    sortOrder: 7,
+    sortOrder: 8,
   },
 ];

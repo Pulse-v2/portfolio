@@ -47,13 +47,8 @@ describe("project cover", () => {
 });
 
 describe("project gallery", () => {
-  it("shows three numbered placeholder slots when there are no screenshots", () => {
-    const slots = getProjectGallery(project);
-    expect(slots.map((s) => [s.file, s.exists])).toEqual([
-      ["01.webp", false],
-      ["02.webp", false],
-      ["03.webp", false],
-    ]);
+  it("is empty when there are no screenshots, so the section is hidden", () => {
+    expect(getProjectGallery(project)).toEqual([]);
   });
 
   it("discovers numbered files in number order and ignores other files", () => {

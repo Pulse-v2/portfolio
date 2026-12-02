@@ -244,9 +244,9 @@ export const projects: Project[] = [
     projectType: "Business platform",
     featured: false,
     shortDescription:
-      "Web applications for a logistics business, including administrative panels and driver-facing mission interfaces.",
+      "Operations software for a logistics company: admin panels for the office team and mission apps for drivers, on one shared backend.",
     overview:
-      "Web applications for a logistics business, including administrative panels and driver-facing mission interfaces. Client details are kept confidential.",
+      "A set of web applications that support the day-to-day operations of a logistics company. The office team uses administrative panels to manage drivers, missions and the logistics data behind them; drivers use their own mission interfaces to work through assigned missions and hand in their documents, which the platform then processes. Both sides share a Supabase backend with business logic in the database, connect to several external services and APIs, and work with large volumes of operational data. Client details are kept confidential.",
     organization: "Digis",
     period: "May 2025 — November 2026",
     context: "Remote engagement through Digis for a French logistics company.",
@@ -269,6 +269,7 @@ export const projects: Project[] = [
     ],
     technologies: ["WeWeb", "Supabase", "React", "Next.js", "n8n"],
     imageFolder: "logistics",
+    artwork: { icon: "truck", pattern: "grid" },
     screenshots: [],
     visibility: "public",
     sortOrder: 4,
@@ -280,9 +281,9 @@ export const projects: Project[] = [
     projectType: "No-code business applications",
     featured: false,
     shortDescription:
-      "A collection of business applications developed during the Nocode Rebels engagement.",
+      "Three client products: a social media analytics dashboard, a resource platform for email campaigns and a discovery platform for tech nonprofits.",
     overview:
-      "A collection of business applications developed during the Nocode Rebels engagement. The three products below are separate; the work described is my development contribution to each.",
+      "Three separate data-driven products built on WeWeb and Xano. Each one turns a large, messy set of records into something people can search and act on: social media metrics gathered from several platforms into one dashboard, email campaign resources collected and organized automatically, and tech nonprofit organizations that can be narrowed down by where they work, what they use and which issues they address.",
     organization: "Nocode Rebels (contract)",
     period: "May 2024 — May 2025",
     context: "Hybrid contract with Nocode Rebels, working across several client products.",
@@ -314,6 +315,7 @@ export const projects: Project[] = [
     ],
     technologies: ["WeWeb", "Xano", "HubSpot", "Outseta", "Nylas", "REST APIs", "JavaScript"],
     imageFolder: "business-platforms",
+    artwork: { icon: "layers", pattern: "dots" },
     screenshots: [],
     visibility: "public",
     sortOrder: 5,
@@ -325,9 +327,9 @@ export const projects: Project[] = [
     projectType: "WebAR platform",
     featured: false,
     shortDescription:
-      "A browser-based educational platform featuring interactive 3D models, augmented reality experiences, and engaging learning scenarios.",
+      "A learning platform where lessons are built around interactive 3D models and augmented reality, running straight in the browser.",
     overview:
-      "A browser-based educational platform featuring interactive 3D models, augmented reality experiences, and engaging learning scenarios.",
+      "Learners open a lesson in the browser and explore 3D models they can rotate, manipulate and place in augmented reality. Animations, particle effects and dynamic textures guide them through each learning scenario. Lessons are planned by scriptwriters and designers and implemented as interactive WebAR experiences, with reusable components for interacting with 3D objects and rendering tuned for smooth, responsive playback.",
     organization: "BridgeLT (freelance)",
     period: "March 2023 — April 2024",
     context: "Freelance work in an English-speaking team with designers, scriptwriters, and testers.",
@@ -353,6 +355,7 @@ export const projects: Project[] = [
     ],
     technologies: ["React", "TypeScript", "Three.js", "WebGL", "A-Frame"],
     imageFolder: "web-ar",
+    artwork: { icon: "rotate-3d", pattern: "lines" },
     screenshots: [],
     visibility: "public",
     sortOrder: 6,
@@ -363,8 +366,10 @@ export const projects: Project[] = [
     category: "Professional Experience",
     projectType: "CRM & financial platform",
     featured: false,
-    shortDescription: "A CRM and financial management platform for a retail business.",
-    overview: "A CRM and financial management platform for a retail business.",
+    shortDescription:
+      "A CRM and finance back office for a retail business: suppliers, customers, orders and multi-currency accounting in one system.",
+    overview:
+      "The system covers the whole trading cycle of a retail business. The team manages suppliers, customers and the product catalog, creates orders and invoices, and tracks customer payments and supplier payouts. Accounting works in several currencies with managed exchange rates, internal expenses are recorded next to sales, and financial reports are available per currency or consolidated. Delivery status of orders is tracked through the Nova Poshta API.",
     organization: "Freelance",
     period: "March 2022 — July 2023",
     context: "A separate project worked on in parallel with the pet owner PWA, under the same freelance engagement.",
@@ -383,6 +388,7 @@ export const projects: Project[] = [
     ],
     technologies: ["Angular", "Supabase", "PostgreSQL", "Nova Poshta API"],
     imageFolder: "retail-crm",
+    artwork: { icon: "store", pattern: "grid" },
     screenshots: [],
     visibility: "public",
     sortOrder: 7,
@@ -394,8 +400,9 @@ export const projects: Project[] = [
     projectType: "Progressive web application",
     featured: false,
     shortDescription:
-      "A progressive web application for pet owners with social features and integrations.",
-    overview: "A progressive web application for pet owners with social features and integrations.",
+      "A social app for pet owners: profiles, photo sharing, chat and direct contact with veterinarians and clinics.",
+    overview:
+      "A social network for pet owners, delivered as a progressive web app that can be installed on a phone like a native one. Owners create profiles, share photos, chat with each other and get in touch with veterinarians and clinics without leaving the app. An interactive event calendar keeps upcoming events in one place, and integrations with external social networks connect the app to the accounts people already use.",
     organization: "Startup project (freelance)",
     period: "March 2022 — July 2023",
     context: "Freelance frontend work for a startup building a progressive web application.",
@@ -411,6 +418,7 @@ export const projects: Project[] = [
     ],
     technologies: ["React", "TypeScript", "Sass", "Recoil", "Firebase", "REST APIs", "Zulip"],
     imageFolder: "pet-social-network",
+    artwork: { icon: "paw-print", pattern: "dots" },
     screenshots: [],
     visibility: "public",
     sortOrder: 8,

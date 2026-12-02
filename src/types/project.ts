@@ -45,6 +45,15 @@ export interface ProjectChallenge {
   solution: string;
 }
 
+export type ArtworkIcon = "truck" | "layers" | "rotate-3d" | "store" | "paw-print";
+export type ArtworkPattern = "dots" | "grid" | "lines";
+
+/** Illustrated cover used while a project has no cover image. */
+export interface ProjectArtworkConfig {
+  icon: ArtworkIcon;
+  pattern?: ArtworkPattern;
+}
+
 /** A self-contained sub-project, used when one engagement covers several products. */
 export interface ProjectExample {
   title: string;
@@ -78,6 +87,8 @@ export interface Project {
    * there and it is picked up automatically.
    */
   imageFolder: string;
+  /** Illustrated cover shown when the folder has no cover image. */
+  artwork?: ProjectArtworkConfig;
   screenshots: ProjectScreenshot[];
   architecture?: string[];
   challenges?: ProjectChallenge[];

@@ -35,9 +35,6 @@ export const projectStatusLabels: Record<ProjectStatus, string> = {
 const IMAGE_EXTENSIONS = ["webp", "avif", "png", "jpg", "jpeg"] as const;
 const NUMBERED_IMAGE = /^(\d+)\.(webp|avif|png|jpe?g)$/i;
 
-/** Number of empty slots shown while a project has no screenshots yet. */
-const DEFAULT_PLACEHOLDER_SLOTS = 3;
-
 export function getProjectImageFolder(project: Project): string {
   return `/images/projects/${project.imageFolder}`;
 }
@@ -49,7 +46,7 @@ function listFolder(project: Project): string[] {
 
 /**
  * Finds public/images/projects/<folder>/cover.<ext> at build time.
- * Returns null while no cover has been added, so the UI shows a placeholder.
+ * Returns null while no cover has been added, so the UI shows an illustration.
  */
 export function getProjectCover(project: Project): ProjectImage | null {
   const files = listFolder(project);
@@ -70,7 +67,7 @@ export function getProjectCover(project: Project): ProjectImage | null {
  * - numbered files (01.webp, 02.png, ...) are picked up automatically;
  * - entries add captions / alt text and can reorder files;
  * - entries whose file is missing stay as labelled placeholders;
- * - with nothing at all, a few empty numbered slots mark where images go.
+ * - with nothing at all, the list is empty and the page hides the section.
  */
 export function getProjectGallery(project: Project): GallerySlot[] {
   const folder = getProjectImageFolder(project);
@@ -105,19 +102,7 @@ export function getProjectGallery(project: Project): GallerySlot[] {
       order: numberOf(file),
     }));
 
-  const slots = [...declared, ...discovered]
+  return [...declared, ...discovered]
     .sort((a, b) => a.order - b.order || a.slot.file.localeCompare(b.slot.file))
     .map(({ slot }) => slot);
-
-  if (slots.length > 0) return slots;
-
-  return Array.from({ length: DEFAULT_PLACEHOLDER_SLOTS }, (_, index) => {
-    const file = `${String(index + 1).padStart(2, "0")}.webp`;
-    return {
-      file,
-      src: `${folder}/${file}`,
-      alt: `${project.title} — screenshot ${index + 1}`,
-      exists: false,
-    };
-  });
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { getProjectCover, getProjectImageFolder } from "@/lib/projects";
+import { ProjectArtwork } from "@/components/projects/ProjectArtwork";
+import { getProjectCover } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/project";
 
@@ -14,7 +14,7 @@ interface ProjectCoverProps {
 
 /**
  * 16:10 cover slot. Shows public/images/projects/<folder>/cover.* when it
- * exists, otherwise a clearly labelled placeholder of the same size.
+ * exists, otherwise an illustrated cover built from the project data.
  */
 export function ProjectCover({ project, sizes, priority = false, className }: ProjectCoverProps) {
   const cover = getProjectCover(project);
@@ -31,11 +31,7 @@ export function ProjectCover({ project, sizes, priority = false, className }: Pr
           className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
         />
       ) : (
-        <ImagePlaceholder
-          label={`${project.title} — preview coming soon`}
-          expectedPath={`public${getProjectImageFolder(project)}/cover.webp`}
-          className="h-full rounded-none border-0"
-        />
+        <ProjectArtwork project={project} className="absolute inset-0" />
       )}
     </div>
   );

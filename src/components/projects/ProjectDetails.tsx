@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ProjectArtwork } from "@/components/projects/ProjectArtwork";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectNavigation } from "@/components/projects/ProjectNavigation";
 import { ProjectStatusBadge } from "@/components/projects/ProjectStatusBadge";
@@ -125,8 +126,8 @@ export function ProjectDetails({ project }: { project: Project }) {
         </p>
       </Container>
 
-      {cover && (
-        <Container>
+      <Container>
+        {cover ? (
           <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border bg-surface-raised">
             <Image
               src={cover.src}
@@ -137,8 +138,12 @@ export function ProjectDetails({ project }: { project: Project }) {
               className="object-cover object-top"
             />
           </div>
-        </Container>
-      )}
+        ) : (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-border sm:aspect-[21/9]">
+            <ProjectArtwork project={project} className="absolute inset-0" />
+          </div>
+        )}
+      </Container>
 
       {/* Body */}
       <Container className="grid gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-14">
@@ -237,20 +242,17 @@ export function ProjectDetails({ project }: { project: Project }) {
         </div>
       </Container>
 
-      {/* Screenshots */}
-      <section aria-labelledby="screenshots-title" className="border-t border-border">
-        <Container className="py-14 sm:py-20">
-          <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <h2 id="screenshots-title" className="text-2xl font-semibold tracking-tight">
+      {/* Screenshots: only when at least one real image exists. */}
+      {gallery.some((slot) => slot.exists) && (
+        <section aria-labelledby="screenshots-title" className="border-t border-border">
+          <Container className="py-14 sm:py-20">
+            <h2 id="screenshots-title" className="mb-8 text-2xl font-semibold tracking-tight">
               Screenshots
             </h2>
-            {gallery.every((slot) => !slot.exists) && (
-              <p className="text-sm text-muted">Screenshots will be added soon.</p>
-            )}
-          </div>
-          <ProjectGallery slots={gallery} folder={getProjectImageFolder(project)} />
-        </Container>
-      </section>
+            <ProjectGallery slots={gallery} folder={getProjectImageFolder(project)} />
+          </Container>
+        </section>
+      )}
 
       <Container className="pb-20 sm:pb-24">
         <ProjectNavigation previous={previous} next={next} />

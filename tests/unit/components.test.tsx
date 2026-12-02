@@ -147,13 +147,13 @@ describe("ProjectCard", () => {
     expect(within(tags).getByText(`+${hidden}`)).toBeInTheDocument();
   });
 
-  it("shows the real cover when one exists, and a labelled placeholder otherwise", () => {
+  it("shows the real cover when one exists, and an illustration otherwise", () => {
     for (const project of [pulseboard, retailCrm]) {
       const { unmount } = render(<ProjectCard project={project} imageSizes="100vw" />);
       if (getProjectCover(project)) {
         expect(screen.getByRole("img", { name: `${project.title} — project cover` })).toBeInTheDocument();
       } else {
-        expect(screen.getByRole("img", { name: new RegExp(`Placeholder: ${project.title}`) })).toBeInTheDocument();
+        expect(screen.getByRole("img", { name: `${project.title} — illustration` })).toBeInTheDocument();
       }
       unmount();
     }

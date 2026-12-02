@@ -1,4 +1,4 @@
-import { Layers, PawPrint, Rotate3d, Store, Truck, type LucideIcon } from "lucide-react";
+import { Layers, PawPrint, Rotate3d, ShoppingBag, Store, Truck, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ArtworkIcon, ArtworkPattern, Project } from "@/types/project";
 
@@ -7,6 +7,7 @@ const icons: Record<ArtworkIcon, LucideIcon> = {
   layers: Layers,
   "rotate-3d": Rotate3d,
   store: Store,
+  "shopping-bag": ShoppingBag,
   "paw-print": PawPrint,
 };
 

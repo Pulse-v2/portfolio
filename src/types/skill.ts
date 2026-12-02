@@ -1,7 +1,7 @@
 export type SkillCategoryIcon =
   | "frontend"
   | "ui"
-  | "state"
+  | "integrations"
   | "backend"
   | "graphics"
   | "tools";

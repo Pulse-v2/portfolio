@@ -7,41 +7,41 @@ import type { Profile } from "@/types/profile";
 export const profile: Profile = {
   name: "Serhii Demianyk",
   initials: "SD",
-  title: "Frontend / Full Stack Developer",
+  title: "Full-stack Product Engineer (TypeScript)",
   location: "Uzhhorod, Ukraine",
-  experienceLabel: "6+ years of commercial experience",
+  experienceLabel: "6+ years in web development (8+ in tech)",
   statement:
-    "Building scalable web applications, interactive experiences, and data-driven products.",
+    "I ship products end to end: PostgreSQL data model, business logic, Next.js / React UI, CI and release.",
   supporting:
-    "6+ years of experience building web applications with JavaScript, TypeScript, React, and modern technologies.",
+    "TypeScript-first product engineer. I own production logistics apps used by 29,000+ drivers and built a retail CRM solo in 6 months.",
   summary:
-    "Frontend / Full Stack Developer with 6+ years of experience building web applications, business platforms, interactive interfaces, and data-driven products.",
+    "Full-stack product engineer (TypeScript) with 6+ years in web development. Ships products end to end, from the PostgreSQL data model to the Next.js / React UI, CI and release.",
   heroTechnologies: [
-    "React",
     "TypeScript",
+    "React",
     "Next.js",
-    "Angular",
+    "PostgreSQL",
     "Supabase",
+    "Vue 3",
     "Three.js",
   ],
   about: [
-    "I'm a Frontend / Full Stack Developer with over 6 years of commercial experience building web applications, business platforms, and interactive experiences.",
-    "My experience combines frontend engineering with backend logic, database development, API integrations, and low-code solutions.",
-    "I enjoy understanding complex business requirements, choosing practical technical solutions, and building products that are reliable, maintainable, and easy to use.",
+    "I'm a TypeScript-first product engineer with 6+ years in web development and 8+ in tech. I take products from the PostgreSQL data model and business logic to the Next.js / React UI, CI and release.",
+    "At Digis I owned three production logistics apps for Otoqi (France), used by 100+ operators and 29,000+ drivers across 14,000+ missions a month. For a clothing retailer I built a CRM on my own in six months, from architecture to release, replacing the spreadsheets 25+ staff used to run the business.",
+    "I work directly with clients and often propose my own features or changes when a requested solution doesn't fit. I use AI coding agents (Claude Code, Cursor) daily and review everything they produce; I've shipped an LLM API integration to real users.",
   ],
 
   // Hidden by default. Turn on only when the label is actually true.
   availability: {
-    visible: false,
-    label: "Available for new opportunities",
+    visible: true,
+    label: "Available to start immediately",
   },
 
   email: "demianik.serhii@gmail.com",
 
   socials: {
     linkedin: "https://www.linkedin.com/in/serhii-demianyk",
-    // Add the real profile URL to show GitHub links across the site.
-    github: null,
+    github: "https://github.com/Pulse-v2",
   },
 
   // The Download CV buttons appear only once this file exists in /public.
@@ -52,7 +52,7 @@ export const profile: Profile = {
 
   languages: [
     { name: "Ukrainian", level: "Native" },
-    { name: "English", level: "Upper-Intermediate" },
+    { name: "English", level: "Professional working proficiency" },
   ],
 
   education: [

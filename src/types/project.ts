@@ -45,7 +45,7 @@ export interface ProjectChallenge {
   solution: string;
 }
 
-export type ArtworkIcon = "truck" | "layers" | "rotate-3d" | "store" | "paw-print";
+export type ArtworkIcon = "truck" | "layers" | "rotate-3d" | "store" | "shopping-bag" | "paw-print";
 export type ArtworkPattern = "dots" | "grid" | "lines";
 
 /** Illustrated cover used while a project has no cover image. */

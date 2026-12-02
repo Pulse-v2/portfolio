@@ -2,7 +2,7 @@ import {
   Box,
   Code2,
   Database,
-  Layers,
+  Sparkles,
   Palette,
   Wrench,
   type LucideIcon,
@@ -16,7 +16,7 @@ import type { SkillCategoryIcon } from "@/types/skill";
 const categoryIcons: Record<SkillCategoryIcon, LucideIcon> = {
   frontend: Code2,
   ui: Palette,
-  state: Layers,
+  integrations: Sparkles,
   backend: Database,
   graphics: Box,
   tools: Wrench,

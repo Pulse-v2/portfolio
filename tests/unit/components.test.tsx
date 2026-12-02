@@ -176,10 +176,14 @@ describe("ContactSection", () => {
     expect(linkedin).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  it("hides GitHub while no URL is configured", () => {
+  it("links to GitHub when a URL is configured, and hides it otherwise", () => {
     render(<ContactSection cvHref={null} />);
-    expect(profile.socials.github).toBeNull();
-    expect(screen.queryByText("GitHub")).not.toBeInTheDocument();
+    const github = profile.socials.github;
+    if (github) {
+      expect(screen.getByRole("link", { name: /github\.com/ })).toHaveAttribute("href", github);
+    } else {
+      expect(screen.queryByText("GitHub")).not.toBeInTheDocument();
+    }
   });
 
   it("shows the location and the closing message", () => {
@@ -199,8 +203,8 @@ describe("ExperienceSection", () => {
 
   it("keeps the two freelance products and their stacks separate", () => {
     render(<ExperienceSection cvHref={null} />);
-    const pwa = screen.getByRole("list", { name: /Progressive web application for pet owners technologies/ });
-    const crm = screen.getByRole("list", { name: /CRM application for a retail business technologies/ });
+    const pwa = screen.getByRole("list", { name: /Social PWA for pet owners technologies/ });
+    const crm = screen.getByRole("list", { name: /Retail CRM technologies/ });
     expect(within(pwa).queryByText("Angular")).not.toBeInTheDocument();
     expect(within(crm).getByText("Angular")).toBeInTheDocument();
   });

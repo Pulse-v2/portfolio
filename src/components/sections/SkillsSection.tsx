@@ -57,7 +57,7 @@ export function SkillsSection() {
               >
                 {category.skills.map((skill) => (
                   <li key={skill}>
-                    <Badge size="md" className="text-[0.8125rem] text-foreground">
+                    <Badge size="md" className="text-[0.8125rem] leading-snug whitespace-normal text-foreground">
                       {skill}
                     </Badge>
                   </li>

@@ -255,6 +255,7 @@ export const projects: Project[] = [
       },
     ],
     demoUrl: "https://agent-workspace-eight-fawn.vercel.app/",
+    demoNote: "Sign-in required: create a free account on the sign-up page to try it.",
     visibility: "public",
     sortOrder: 3,
   },

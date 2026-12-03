@@ -94,6 +94,8 @@ export interface Project {
   challenges?: ProjectChallenge[];
   outcomes?: string[];
   demoUrl?: string;
+  /** Short hint shown under the demo button, e.g. how to get access. */
+  demoNote?: string;
   githubUrl?: string;
   visibility: ProjectVisibility;
   sortOrder: number;

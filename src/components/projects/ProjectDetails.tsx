@@ -48,11 +48,21 @@ function ExternalButtons({ project, className }: { project: Project; className?:
   return (
     <div className={className}>
       {project.demoUrl && (
-        <ButtonLink href={project.demoUrl} external className="w-full">
+        <ButtonLink
+          href={project.demoUrl}
+          external
+          className="w-full"
+          aria-describedby={project.demoNote ? "demo-note" : undefined}
+        >
           Live demo
           <ArrowUpRight aria-hidden="true" />
           <span className="sr-only"> (opens in a new tab)</span>
         </ButtonLink>
+      )}
+      {project.demoUrl && project.demoNote && (
+        <p id="demo-note" className="text-center text-xs leading-relaxed text-subtle">
+          {project.demoNote}
+        </p>
       )}
       {project.githubUrl && (
         <ButtonLink href={project.githubUrl} variant="secondary" external className="w-full">

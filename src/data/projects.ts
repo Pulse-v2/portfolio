@@ -171,12 +171,12 @@ export const projects: Project[] = [
     title: "AI Agent Workspace",
     category: "Personal Project",
     projectType: "Web application",
-    status: "in-development",
+    status: "completed",
     featured: true,
     shortDescription:
       "An AI-powered workspace for creating agent tasks, uploading documents, monitoring execution, inspecting tool calls, reviewing evidence, and approving actions.",
     overview:
-      "A multi-tenant workspace where teams run AI agents on their own documents and datasets. An agent writes a plan, searches the uploaded documents, analyzes CSV data, asks a person for approval before it changes anything, and answers with citations that can be checked against the source. The full pipeline runs locally with a deterministic demo provider; the OpenAI provider is covered by unit tests but has not yet been exercised against the live API, and there is no public demo yet.",
+      "A multi-tenant workspace where teams run AI agents on their own documents and datasets. An agent writes a plan, searches the uploaded documents, analyzes CSV data, asks a person for approval before it changes anything, and answers with citations that can be checked against the source. It runs on the OpenAI API (tested end to end with a real API key on gpt-4o-mini) and also includes a deterministic demo provider for local development and tests.",
     context:
       "Personal project: a Next.js web app and a Node.js background worker that share one Supabase database.",
     role: "Design and development (personal project)",
@@ -210,30 +210,51 @@ export const projects: Project[] = [
     screenshots: [
       {
         file: "01.png",
-        alt: "Completed agent run with execution timeline, plan, final answer and cited source excerpts",
-        caption: "Completed run: execution timeline, plan, sourced answer and cited excerpts. Produced by the deterministic demo provider, not an AI model.",
+        alt: "Completed agent run on gpt-4o-mini with execution timeline, plan, sourced final answer and cited source excerpts",
+        caption: "A live run on the OpenAI API (gpt-4o-mini): plan, tool calls, a final answer supported by sources, and token and cost metrics.",
       },
       {
         file: "02.png",
-        alt: "List of agent runs with status, tokens, estimated cost and duration",
-        caption: "Run history across workspaces, including a run waiting for approval (seeded demo data).",
+        alt: "Agent run paused for approval, with a report preview and the data and sources the agent used",
+        caption: "Human in the loop: before saving a report, the run pauses and shows exactly what will be created and from which sources.",
       },
       {
         file: "03.png",
-        alt: "Workspace knowledge base with a file upload area and three indexed documents",
-        caption: "Knowledge base: server-validated uploads indexed by the background worker.",
+        alt: "Approvals queue with a pending report, its preview with source references, and Approve and Reject buttons",
+        caption: "Approvals queue: a reviewer approves or rejects the action, with an optional note returned to the agent.",
       },
       {
         file: "04.png",
+        alt: "Saved report with provenance showing the agent run and approval time, and the cited sources",
+        caption: "A saved report keeps its provenance: which run created it, when it was approved, and every cited source.",
+      },
+      {
+        file: "05.png",
+        alt: "Usage page with token and cost charts, usage by model and workspace, and tool call statistics",
+        caption: "Usage: tokens, estimated cost, per-model and per-tool statistics recorded by the worker.",
+      },
+      {
+        file: "06.png",
         alt: "Agent workspace dashboard with run totals, worker status, runs chart and recent activity",
         caption: "Dashboard with live totals, worker and queue status, and recent execution events.",
       },
       {
-        file: "05.png",
+        file: "07.png",
+        alt: "List of agent runs with status, tokens, estimated cost and duration",
+        caption: "Run history across workspaces, including a run waiting for approval (seeded demo data).",
+      },
+      {
+        file: "08.png",
+        alt: "Workspace knowledge base with a file upload area and three indexed documents",
+        caption: "Knowledge base: server-validated uploads indexed by the background worker.",
+      },
+      {
+        file: "09.png",
         alt: "Completed agent run shown in the dark theme",
         caption: "Dark theme.",
       },
     ],
+    demoUrl: "https://agent-workspace-eight-fawn.vercel.app/",
     visibility: "public",
     sortOrder: 3,
   },

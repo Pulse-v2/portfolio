@@ -13,7 +13,7 @@ export const experience: ExperienceEntry[] = [
     start: "2025-05",
     end: "2026-11",
     arrangement: "Remote",
-    client: "Otoqi, France",
+    client: "French logistics company",
     summary:
       "Owned 3 production logistics apps (back-office admin panels and driver portals) end to end, from the PostgreSQL data model to UI and release, serving 100+ operators and 29,000+ drivers across 14,000+ missions a month.",
     contributions: [

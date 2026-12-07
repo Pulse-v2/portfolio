@@ -268,8 +268,8 @@ export const projects: Project[] = [
     shortDescription:
       "Three production apps that run a logistics operation: back-office admin panels and driver portals for 100+ operators and 29,000+ drivers.",
     overview:
-      "Operations software for Otoqi, a French logistics company. The office team uses back-office admin panels to manage drivers, missions and the data behind them; drivers use their own portals to work through assigned missions and hand in their documents, which are processed automatically. The three apps share one Supabase / PostgreSQL backend with 500,000+ operational records and handle 14,000+ missions a month.",
-    organization: "Digis (client: Otoqi)",
+      "Operations software for a French logistics company. The office team uses back-office admin panels to manage drivers, missions and the data behind them; drivers use their own portals to work through assigned missions and hand in their documents, which are processed automatically. The three apps share one Supabase / PostgreSQL backend with 500,000+ operational records and handle 14,000+ missions a month.",
+    organization: "Digis",
     period: "May 2025 — November 2026",
     context:
       "Remote engagement through Digis. I started on the frontend and within the first months took full-stack ownership of all three apps, working directly with the client.",

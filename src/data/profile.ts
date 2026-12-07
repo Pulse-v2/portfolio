@@ -27,7 +27,7 @@ export const profile: Profile = {
   ],
   about: [
     "I'm a TypeScript-first product engineer with 6+ years in web development and 8+ in tech. I take products from the PostgreSQL data model and business logic to the Next.js / React UI, CI and release.",
-    "At Digis I owned three production logistics apps for Otoqi (France), used by 100+ operators and 29,000+ drivers across 14,000+ missions a month. For a clothing retailer I built a CRM on my own in six months, from architecture to release, replacing the spreadsheets 25+ staff used to run the business.",
+    "At Digis I owned three production logistics apps for a French logistics company, used by 100+ operators and 29,000+ drivers across 14,000+ missions a month. For a clothing retailer I built a CRM on my own in six months, from architecture to release, replacing the spreadsheets 25+ staff used to run the business.",
     "I work directly with clients and often propose my own features or changes when a requested solution doesn't fit. I use AI coding agents (Claude Code, Cursor) daily and review everything they produce; I've shipped an LLM API integration to real users.",
   ],
 

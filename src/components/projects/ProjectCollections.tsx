@@ -29,7 +29,7 @@ export function ProjectCollections({
     {
       id: "projects-professional",
       title: "Professional work",
-      note: "Client and contract work",
+      note: "Client details kept confidential",
       items: projects.filter((project) => !project.featured),
       variant: "rhythm" as const,
     },

@@ -168,7 +168,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-agent-workspace",
-    title: "AI Agent Workspace",
+    title: "Northstar: AI Agent Workspace",
     category: "Personal Project",
     projectType: "Web application",
     status: "completed",

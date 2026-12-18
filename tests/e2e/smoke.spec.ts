@@ -42,7 +42,7 @@ test.describe("smoke", () => {
     await expect(page.getByText("In Development").first()).toBeVisible();
 
     await page.getByRole("navigation", { name: "More projects" }).getByRole("link", { name: /AI Agent Workspace/ }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "AI Agent Workspace" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Northstar: AI Agent Workspace" })).toBeVisible();
 
     await page.getByRole("link", { name: "All projects" }).click();
     await expect(page).toHaveURL(/\/projects$/);

@@ -216,4 +216,12 @@ describe("ExperienceSection", () => {
       profile.socials.linkedin,
     );
   });
+
+  it("shows Present and no duration only for a current role", () => {
+    render(<ExperienceSection cvHref={null} />);
+    const current = screen.getByRole("heading", { name: /· Digis$/ }).closest("li")!;
+    expect(within(current).getByText("Present")).toBeInTheDocument();
+    expect(within(current).queryByText(/^\d+ (yr|mo)s?\b/)).not.toBeInTheDocument();
+    expect(screen.getAllByText("Present")).toHaveLength(1);
+  });
 });

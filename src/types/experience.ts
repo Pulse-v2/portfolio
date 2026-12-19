@@ -17,7 +17,10 @@ export interface ExperienceEntry {
   company: string;
   role: string;
   start: YearMonth;
+  /** For a current role, the last confirmed month; "Present" is shown instead. */
   end: YearMonth;
+  /** Still employed. Shows "Present" and no duration, which would go stale on a static site. */
+  current?: boolean;
   /** Only set when stated; never inferred. */
   engagement?: EngagementType;
   arrangement?: WorkArrangement;

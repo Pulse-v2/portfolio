@@ -21,12 +21,18 @@ function EntryDates({ entry }: { entry: ExperienceEntry }) {
       </time>
       <span aria-hidden="true"> — </span>
       <span className="sr-only"> to </span>
-      <time dateTime={entry.end} title={formatYearMonth(entry.end)}>
-        {formatYearMonthShort(entry.end)}
-      </time>
-      <span className="text-subtle max-md:before:content-['_·_'] md:block">
-        {formatDuration(entry.start, entry.end)}
-      </span>
+      {entry.current ? (
+        <span>Present</span>
+      ) : (
+        <>
+          <time dateTime={entry.end} title={formatYearMonth(entry.end)}>
+            {formatYearMonthShort(entry.end)}
+          </time>
+          <span className="text-subtle max-md:before:content-['_·_'] md:block">
+            {formatDuration(entry.start, entry.end)}
+          </span>
+        </>
+      )}
     </p>
   );
 }

@@ -7,18 +7,18 @@ import type { Profile } from "@/types/profile";
 export const profile: Profile = {
   name: "Serhii Demianyk",
   initials: "SD",
-  title: "Full-stack Product Engineer (TypeScript)",
+  title: "Full-stack Engineer (React, TypeScript)",
   location: "Uzhhorod, Ukraine",
-  experienceLabel: "6+ years in web development (8+ in tech)",
+  experienceLabel: "6 years in web development (8+ in tech)",
   statement:
     "I ship products end to end: PostgreSQL data model, business logic, Next.js / React UI, CI and release.",
   supporting:
-    "TypeScript-first product engineer. I own production logistics apps used by 29,000+ drivers and built a retail CRM solo in 6 months.",
+    "Full-stack engineer focused on React and TypeScript. I owned 3 production logistics apps used by 29,000+ drivers and built a retail CRM solo in 6 months.",
   summary:
-    "Full-stack product engineer (TypeScript) with 6+ years in web development. Ships products end to end, from the PostgreSQL data model to the Next.js / React UI, CI and release.",
+    "Full-stack engineer (React, TypeScript) with 6 years in web development. Ships products end to end, from the PostgreSQL data model to the Next.js / React UI, CI and release.",
   heroTechnologies: [
-    "TypeScript",
     "React",
+    "TypeScript",
     "Next.js",
     "PostgreSQL",
     "Supabase",
@@ -26,9 +26,9 @@ export const profile: Profile = {
     "Three.js",
   ],
   about: [
-    "I'm a TypeScript-first product engineer with 6+ years in web development and 8+ in tech. I take products from the PostgreSQL data model and business logic to the Next.js / React UI, CI and release.",
+    "I'm a full-stack engineer with 6 years in web development and 8+ in tech, focused on React and TypeScript. I take products from the PostgreSQL data model and business logic to the Next.js / React UI, CI and release.",
     "At Digis I owned three production logistics apps for a French logistics company, used by 100+ operators and 29,000+ drivers across 14,000+ missions a month. For a clothing retailer I built a CRM on my own in six months, from architecture to release, replacing the spreadsheets 25+ staff used to run the business.",
-    "I work directly with clients and often propose my own features or changes when a requested solution doesn't fit. I use AI coding agents (Claude Code, Cursor) daily and review everything they produce; I've shipped an LLM API integration to real users.",
+    "I work directly with clients and often propose my own features or changes when a requested solution doesn't fit. I use AI coding agents (Claude Code, Cursor) daily and review everything they produce; I've shipped OpenAI-based text and photo moderation to real users.",
   ],
 
   // Hidden by default. Turn on only when the label is actually true.

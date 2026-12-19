@@ -279,7 +279,9 @@ export const projects: Project[] = [
       "Made the architecture decisions for all 3 apps: Supabase / PostgreSQL schema and business logic for 500,000+ operational records.",
       "Moved the apps from platform hosting to our own servers via GitHub exports, for better event tracking and flexible releases.",
       "Automated 50+ operational workflows, including document processing, with n8n and external APIs.",
-      "Shipped 15 features in React and Next.js; built custom Vue 3 components where the low-code platform fell short.",
+      "Shipped 15 features in React and Next.js, including a standalone mission calendar page with multiple filters, driver profile and mission views and a mission map, embedded in the low-code platform via iframe.",
+      "Built a Vue 3 component to upload, replace and preview driver photos and PDF documents, then reused it in a second product for mission insurance subscriptions.",
+      "Wrote other custom Vue 3 and TypeScript components, such as date-range calendars for filters.",
       "Reviewed code for all 3 apps, covered critical mission flows with Vitest and Playwright, and ran releases through GitHub-based CI/CD.",
       "Built a shared accessible design system and developer handover docs.",
       "Proposed my own features or changes to the client when a requested solution didn't fit.",
@@ -287,6 +289,8 @@ export const projects: Project[] = [
     features: [
       { label: "Back-office admin panels" },
       { label: "Driver portals for missions" },
+      { label: "React mission calendar with filters and map" },
+      { label: "Photo and PDF upload with preview" },
       { label: "Automated document processing" },
       { label: "Driver and mission management" },
       { label: "50+ automated operational workflows" },
@@ -359,9 +363,9 @@ export const projects: Project[] = [
     projectType: "No-code business applications",
     featured: false,
     shortDescription:
-      "Three client products: a social media analytics dashboard, an email and calendar web app, and a search over 10,000+ tech nonprofits.",
+      "Four client products: a social media analytics dashboard, an email and calendar web app, a search over 10,000+ tech nonprofits, and AI moderation for a Web3 social network.",
     overview:
-      "Three separate data-driven products built on low-code stacks. An analytics dashboard gives 2,000+ users real-time insights into their social media data; a Superhuman-style web app brings email and calendars from several connected accounts into one client; and a search platform lets people find tech nonprofits by region, technology and issue area.",
+      "Four separate products built on low-code stacks. An analytics dashboard gives 2,000+ users real-time insights into their social media data; a Superhuman-style web app brings email and calendars from several connected accounts into one client; a search platform lets people find tech nonprofits by region, technology and issue area; and a Web3 social network moderates posts with the OpenAI API.",
     organization: "VamosWatu, formerly NoCode Rebels (contract)",
     period: "May 2024 — May 2025",
     context: "Hybrid contract, working across several client products.",
@@ -369,6 +373,7 @@ export const projects: Project[] = [
     responsibilities: [
       "Built dynamic filtering and custom interface functionality.",
       "Integrated REST APIs and backend services, including HubSpot sync.",
+      "Integrated the OpenAI API to moderate text and photos in posts.",
       "Wrote complex database queries on Xano.",
       "Customized no-code applications with JavaScript.",
       "Optimized and refactored existing projects.",
@@ -390,9 +395,14 @@ export const projects: Project[] = [
         description:
           "Search over 10,000+ nonprofits by region, technology and issue area on Xano, with HubSpot sync via REST API.",
       },
+      {
+        title: "Web3 social network",
+        description:
+          "OpenAI API moderation of text and photos in posts on a Reddit-style Web3 crypto social network, where logged user actions determined earnings.",
+      },
     ],
     outcomes: ["Cut page load from 7.3 s to 2.2 s on existing projects."],
-    technologies: ["WeWeb", "Xano", "HubSpot", "Outseta", "Nylas", "REST APIs", "JavaScript"],
+    technologies: ["WeWeb", "Xano", "HubSpot", "Outseta", "Nylas", "OpenAI API", "REST APIs", "JavaScript"],
     imageFolder: "business-platforms",
     artwork: { icon: "layers", pattern: "dots" },
     screenshots: [],

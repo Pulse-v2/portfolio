@@ -25,6 +25,7 @@ export const skillCategories: SkillCategory[] = [
       "PostgreSQL (schema design, migrations, indexes, RLS, RPCs)",
       "Supabase (Auth, Realtime)",
       "REST APIs",
+      "WebSocket",
       "Third-party API integrations",
       "Firebase Auth",
       "Xano",

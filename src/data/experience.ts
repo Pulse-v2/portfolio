@@ -76,9 +76,10 @@ export const experience: ExperienceEntry[] = [
     ],
     contributions: [
       "Cut page load from 7.3 s to 2.2 s on existing projects.",
+      "Built real-time chat, likes, comments, notifications, email and calendar updates over WebSocket (Xano).",
       "Mentored 5 junior developers through code review and pairing.",
     ],
-    technologies: ["WeWeb", "Xano", "HubSpot", "Outseta", "Nylas", "OpenAI API", "REST APIs", "JavaScript"],
+    technologies: ["WeWeb", "Xano", "HubSpot", "Outseta", "Nylas", "OpenAI API", "REST APIs", "WebSocket", "JavaScript"],
   },
   {
     id: "bridgelt",
